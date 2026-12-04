@@ -1,0 +1,142 @@
+{
+    "bestemming": {
+        "titel": "Waar ben je naar op zoek?",
+        "beschrijving": "Kies wat bij je past. We wijzen je de weg.",
+        "opties": [
+            {
+                "id": "opleiding-of-sessie",
+                "tekst": "Een opleiding of sessie",
+                "beschrijving": "Vind de juiste opleiding, presentatie of voorlichting."
+            },
+            {
+                "id": "praktische-plek",
+                "tekst": "Een praktische plek",
+                "beschrijving": "Vind iets te drinken of een andere voorziening."
+            },
+            {
+                "id": "ontdekken",
+                "tekst": "Ik wil iets ontdekken",
+                "beschrijving": "Verken de school op je eigen tempo."
+            }
+        ]
+    },
+    "opleiding-of-sessie": {
+        "titel": "Welke opleiding of sessie wil je bezoeken?",
+        "opties": [
+            {
+                "id": "bachelor",
+                "tekst": "Een Bachelor opleiding",
+                "beschrijving": "Voltijd en deeltijd"
+            },
+            {
+                "id": "associate-degree",
+                "tekst": "Associate degree",
+                "beschrijving": "Tweejarige opleiding Educatief Professional Beroepsonderwijs."
+            },
+            {
+                "id": "master",
+                "tekst": "Master",
+                "beschrijving": "Na een bachelor verder studeren."
+            },
+            {
+                "id": "zib",
+                "tekst": "Zij-instroom in Beroep",
+                "beschrijving": "Bekijk informatie over deze route naar het leraarschap."
+            }
+        ]
+    },
+    "bachelor": {
+        "titel": "In welke soort bachelor heb je interesse?",
+        "opties": [
+            {
+                "id": "lerarenopleiding",
+                "tekst": "Lerarenopleiding",
+                "beschrijving": "Ontdek hoe je docent wordt in een schoolvak."
+            },
+            {
+                "id": "pabo",
+                "tekst": "Pabo",
+                "beschrijving": "Voor wie leraar wil worden op een basisschool."
+            },
+            {
+                "id": "pedagogiek",
+                "tekst": "Pedagogiek",
+                "beschrijving": "Verdiep je in de ontwikkeling en begeleiding van jongeren."
+            }
+        ]
+    },
+    "lerarenopleiding": {
+        "titel": "Welke opleiding wil je bezoeken?",
+        "naKeuze": "sessies",
+        "opties": [
+            {
+                "id": "kopopleiding-tweedegraadsleraar",
+                "tekst": "Kopopleiding Tweedegraadsleraar"
+            },
+            {
+                "id": "leraar-aardrijkskunde",
+                "tekst": "Leraar Aardrijkskunde"
+            },
+            {
+                "id": "leraar-duits",
+                "tekst": "Leraar Duits"
+            },
+            {
+                "id": "leraar-economie",
+                "tekst": "Leraar Economie"
+            },
+            {
+                "id": "leraar-engels",
+                "tekst": "Leraar Engels"
+            },
+            {
+                "id": "leraar-frans",
+                "tekst": "Leraar Frans"
+            },
+            {
+                "id": "leraar-geschiedenis",
+                "tekst": "Leraar Geschiedenis"
+            },
+            {
+                "id": "leraar-gezondheidszorg-en-welzijn",
+                "tekst": "Leraar Gezondheidszorg en Welzijn"
+            },
+            {
+                "id": "leraar-horeca-en-voeding",
+                "tekst": "Leraar Horeca en Voeding"
+            },
+            {
+                "id": "leraar-maatschappijleer",
+                "tekst": "Leraar Maatschappijleer"
+            },
+            {
+                "id": "leraar-natuurkunde",
+                "tekst": "Leraar Natuurkunde"
+            },
+            {
+                "id": "leraar-nederlands",
+                "tekst": "Leraar Nederlands"
+            },
+            {
+                "id": "leraar-pedagogiek",
+                "tekst": "Leraar Pedagogiek"
+            },
+            {
+                "id": "leraar-scheikunde",
+                "tekst": "Leraar Scheikunde"
+            },
+            {
+                "id": "leraar-technisch-beroepsonderwijs",
+                "tekst": "Leraar Technisch Beroepsonderwijs"
+            },
+            {
+                "id": "leraar-wiskunde",
+                "tekst": "Leraar Wiskunde"
+            }
+        ]
+    },
+    "sessies": {
+        "titel": "Wat wil je doen bij [opleiding]?",
+        "bron": "sessies"
+    }
+}

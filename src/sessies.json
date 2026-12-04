@@ -1,0 +1,259 @@
+{
+  "kopopleiding-tweedegraadsleraar": [
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
+      "tijd": "16:00-20:00"
+    }
+  ],
+  "leraar-aardrijkskunde": [
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Presentatie",
+      "lokaal": "Kohnstammhuis (KSH) - 06A35",
+      "tijd": "16:30-17:00 | 17:30-18:00 | 18:15-18:45"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
+      "tijd": "16:00-20:00"
+    }
+  ],
+  "leraar-duits": [
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Presentatie",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "17:30-18:30"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
+      "tijd": "16:00-20:00"
+    }
+  ],
+  "leraar-economie": [
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - KSH 06A16",
+      "tijd": "16:00-20:00"
+    },
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Presentatie",
+      "lokaal": "Kohnstammhuis (KSH) - 06A35",
+      "tijd": "19:30-20:00"
+    }
+  ],
+  "leraar-engels": [
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Presentatie",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "17:30-18:30"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
+      "tijd": "16:00-20:00"
+    }
+  ],
+  "leraar-frans": [
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Presentatie",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "17:30-18:30"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
+      "tijd": "16:00-20:00"
+    }
+  ],
+  "leraar-geschiedenis": [
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - 06A04",
+      "tijd": "16:30-20:00"
+    },
+    {
+      "soort": "Presentatie",
+      "lokaal": "Kohnstammhuis (KSH) - 06A05",
+      "tijd": "16:30-17:00 | 17:00-17:30 | 17:30-18:00 | 18:00-18:30 | 18:30-19:00 | 19:00-19:30 | 19:30-20:00"
+    }
+  ],
+  "leraar-gezondheidszorg-en-welzijn": [
+    {
+      "soort": "Proefles - Oriëntatie op Onderwijs en Opvoeding",
+      "lokaal": "Kohnstammhuis (KSH) - 04A02",
+      "tijd": "18:00-19:00"
+    },
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - 04A34",
+      "tijd": "16:00-20:00"
+    }
+  ],
+  "leraar-horeca-en-voeding": [
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - 04A34",
+      "tijd": "16:00-20:00"
+    }
+  ],
+  "leraar-maatschappijleer": [
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - 06A02",
+      "tijd": "17:00-20:00"
+    }
+  ],
+  "leraar-natuurkunde": [
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Presentatie",
+      "lokaal": "Kohnstammhuis (KSH) - 04A38",
+      "tijd": "18:00-18:30"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Theo Thijssenhuis (TTH) - 05B22",
+      "tijd": "16:00-20:00"
+    }
+  ],
+  "leraar-nederlands": [
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Presentatie",
+      "lokaal": "Kohnstammhuis (KSH) - 06A03",
+      "tijd": "16:30-17:00 | 17:30-18:00"
+    },
+    {
+      "soort": "Proefles",
+      "lokaal": "Kohnstammhuis (KSH) - 06A03",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
+      "tijd": "16:00-20:00"
+    }
+  ],
+  "leraar-pedagogiek": [
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - 05A36",
+      "tijd": "17:30-18:00"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - 05A36",
+      "tijd": "18:30-19:00"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - 05A36",
+      "tijd": "19:30-20:00"
+    },
+    {
+      "soort": "Presentatie",
+      "lokaal": "Kohnstammhuis (KSH) - 05A36",
+      "tijd": "17:00-17:30 | 18:00-18:30 | 19:00-19:30"
+    }
+  ],
+  "leraar-scheikunde": [
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Presentatie",
+      "lokaal": "Kohnstammhuis (KSH) - 04A38",
+      "tijd": "18:00-18:30"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Theo Thijssenhuis (TTH) - 05B22",
+      "tijd": "16:00-20:00"
+    }
+  ],
+  "leraar-technisch-beroepsonderwijs": [
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - 04A34",
+      "tijd": "16:00-20:00"
+    }
+  ],
+  "leraar-wiskunde": [
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Kohnstammhuis (KSH) - 04A34",
+      "tijd": "16:00-20:00"
+    },
+    {
+      "soort": "Presentatie",
+      "lokaal": "Kohnstammhuis (KSH) - 04A38",
+      "tijd": "17:00-18:00"
+    }
+  ]
+}
