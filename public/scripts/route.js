@@ -146,7 +146,7 @@ const routeSteps = [
     {
         title: `Je bent op verdieping ${floor} aangekomen!`,
         description: destinationDescription,
-        mediaType: "video",
+        mediaType: "image",
         src: "images/route/toiletten.JPG"
     },
     {
