@@ -78,6 +78,10 @@
                 "tekst": "Leraar Aardrijkskunde"
             },
             {
+                "id": "leraar-biologie",
+                "tekst": "Leraar Biologie"
+            },
+            {
                 "id": "leraar-duits",
                 "tekst": "Leraar Duits"
             },

@@ -23,6 +23,23 @@
       "tijd": "16:00-20:00"
     }
   ],
+  "leraar-biologie": [
+    {
+      "soort": "Proefles - orde houden",
+      "lokaal": "Kohnstammhuis (KSH) - 04A04",
+      "tijd": "19:00-19:30"
+    },
+    {
+      "soort": "Presentatie",
+      "lokaal": "Theo Thijssenhuis (TTH) - 05B12",
+      "tijd": "17:30-18:00 | 18:30-19:00"
+    },
+    {
+      "soort": "Kennismaken",
+      "lokaal": "Theo Thijssenhuis (TTH) - 05B12",
+      "tijd": "17:00-17:30 | 19:00-20:00"
+    }
+  ],
   "leraar-duits": [
     {
       "soort": "Proefles - orde houden",

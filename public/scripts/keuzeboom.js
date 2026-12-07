@@ -1,6 +1,6 @@
 const screen = document.querySelector("main");
 const actions = document.querySelector("footer");
-const startButton = document.querySelector(".start-button");
+const startButton = document.querySelector(".next-button");
 
 const welcomeContent = screen.innerHTML;
 const history = [];
@@ -145,7 +145,7 @@ function chooseOption(option) {
 
     if (option.sessie) {
         selectedSession = option.sessie;
-        finishChoiceTree();
+        renderLastStep();
         return;
     }
 
@@ -189,9 +189,47 @@ function renderNotReady(stepId) {
     heading.focus();
 }
 
-function finishChoiceTree() {
+function renderLastStep() {
     setProgress(100);
-    console.log("Je gaat naar deze sessie:", selectedSession);
+    currentStepId = "sessie-bevestiging";
+
+    const heading = document.createElement("h1");
+    heading.className = "step-header";
+    heading.tabIndex = -1;
+    heading.textContent = "Leuk dat je naar deze bestemming wilt!";
+
+    const sessionList = document.createElement("ul");
+    sessionList.className = "card confirm"
+
+    const education = document.createElement("h2");
+    education.className = "choice-title";
+    education.textContent = selectedEducation.tekst;
+
+    const sessionType = document.createElement("li");
+    sessionType.textContent = selectedSession.soort;
+
+    const time = document.createElement("li");
+    time.textContent = selectedSession.tijd;
+
+    const location = document.createElement("li");
+    location.textContent = `Locatie: ${selectedSession.lokaal}`;
+
+    sessionList.append(education, sessionType, time, location);
+
+    screen.replaceChildren(heading, sessionList);
+
+    const routeButton = document.createElement("button");
+    routeButton.className = "next-button";
+    routeButton.textContent = "Toon me de weg →";
+    routeButton.addEventListener("click", () => {
+        sessionStorage.setItem("routeSession", JSON.stringify(selectedSession));
+        window.location.href = "route.html";
+    });
+
+    renderBackButton();
+    actions.prepend(routeButton);
+
+    heading.focus();
 }
 
 startApp();

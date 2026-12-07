@@ -1,14 +1,18 @@
 /* MARK: Declarations */
-:root{
+:root {
     /* Colors (huisstijlhandboek) */
     --HvA-purple: #25167A;
     --black: #000000;
     --white: #FFFFFF;
-    --deep-sea: #1E1649; /* only use for branding triangle */
+    --deep-sea: #1E1649;
+    /* only use for branding triangle */
     --marine: #351FB7;
-    --fresh: #02857D; /* for highlighting */
-    --sweet: #F35279; /* for highlighting */
-    --light-HvA-purple: #cac1f3; /* not in huisstijlhandboek, use for chat bubble color only */
+    --fresh: #02857D;
+    /* for highlighting */
+    --sweet: #F35279;
+    /* for highlighting */
+    --light-HvA-purple: #cac1f3;
+    /* not in huisstijlhandboek, use for chat bubble color only */
 
     /* fonts */
     --font-family: 'Open Sans', 'Segoe UI', Roboto, sans-serif;
@@ -34,63 +38,72 @@
 html,
 body,
 main {
-    scrollbar-width: none;      /* Firefox */
-    -ms-overflow-style: none;   /* oudere Edge */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* oudere Edge */
 }
 
 html::-webkit-scrollbar,
 body::-webkit-scrollbar,
 main::-webkit-scrollbar {
-    display: none;              /* Chrome en Safari */
+    display: none;
+    /* Chrome en Safari */
 }
 
-html{
+html {
     background-color: var(--marine);
     overflow-x: clip;
 }
 
-body{
+body {
     position: relative;
     display: grid;
     gap: 1rem;
     padding: 1rem;
 }
 
-img{
+img {
     max-width: 100%;
     max-height: 100%;
 }
 
-h1,h2,h3,p{
+h1,
+h2,
+h3,
+p,
+li {
     color: var(--white);
 }
 
-h1{
+h1 {
     font: var(--header-1);
 }
 
-h2{
+h2 {
     font: var(--header-2);
 }
 
-h3{
+h3 {
     font: var(--header-3);
 }
 
-p{
+p, li {
     font: var(--paragraph);
 }
 
-ol,ul{
+ol,
+ul {
     list-style-position: inside;
-    ::marker{
+
+    ::marker {
         color: var(--sweet);
         font-family: var(--font-family);
         font-size: var(--header-3);
     }
 }
 
-button{
+button {
     border: none;
     font: var(--button);
     background-color: transparent;
@@ -102,25 +115,29 @@ button{
 
 
 /* MARK: Progress bar */
-header{
+header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
     width: 100%;
-    img{
+
+    img {
         max-width: 60%;
     }
-    p{
+
+    p {
         font-size: .8rem;
     }
-    & .progress-bar{
+
+    & .progress-bar {
         display: block;
         width: 100%;
         height: 3px;
         background-color: var(--HvA-purple);
-        & .progress{
+
+        & .progress {
             display: block;
             height: 100%;
             background-color: var(--sweet);
@@ -133,23 +150,31 @@ header{
 
 
 /* MARK: Main */
-main{
+main {
     padding-inline: 1rem;
     display: grid;
     gap: 1rem;
-    .step-header{
+
+    .step-header {
         font: var(--header-2);
     }
-    
-    & .card{
+
+    & .card {
         background-color: var(--HvA-purple);
         border-radius: .5rem;
+        &.confirm{
+            padding: 1rem;
+            display: grid;
+            gap: .5rem;
+        }
     }
-    & .explanation{
+
+    & .explanation {
         list-style: none;
         counter-reset: stap;
         padding: 1rem;
-        li{
+
+        li {
             display: grid;
             grid-template-columns: 24px minmax(0, 1fr);
             column-gap: .2rem;
@@ -166,46 +191,53 @@ main{
                 font-weight: 700;
             }
 
-            h3,p{
+            h3,
+            p {
                 grid-column: 2;
             }
         }
     }
-    & .choice-list{
+
+    & .choice-list {
         list-style: none;
         display: grid;
         gap: .2rem;
-        & .choice{
-            button{
+
+        & .choice {
+            button {
                 width: 100%;
                 padding: .8rem 1rem;
             }
-            .choice-title{
-                text-align: start;
-                font: var(--header-3);
-            }
-            .choice-description{
-                text-align: start;
-            }
-            &:last-of-type{
+
+            &:last-of-type {
                 margin-bottom: 4rem;
             }
         }
+    }
+
+    .choice-title {
+        text-align: start;
+        font: var(--header-3);
+    }
+
+    .choice-description {
+        text-align: start;
     }
 }
 
 
 
 /* MARK: Footer */
-footer{
+footer {
     padding: 2rem;
     padding-bottom: 1rem;
-    width: 100%;
     position: fixed;
+    left: 0;
+    right: 0;
     bottom: 0;
     background: linear-gradient(transparent, var(--marine) 35%);
 
-    & .start-button{
+    & .next-button {
         background-color: var(--sweet);
         width: 100%;
     }
