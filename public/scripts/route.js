@@ -81,7 +81,7 @@ function renderRouteStep() {
     } else if (step.mediaType === "video") {
         const video = document.createElement("video");
         video.controls = true;
-        
+
         const source = document.createElement("source");
         source.src = step.src;
         source.type = "video/mp4";
@@ -181,7 +181,7 @@ const routeSteps = [
         title: "Naar Theo-Thijssenhuis",
         description: `Je bent op verdieping ${floor} aangekomen! Voor jouw bestemming moet je oversteken vanaf het Kohnstammhuis naar het Theo-Thijssenhuis. Volg het filmpje richting de noordzijde van het gebouw en steek over`,
         mediaType: "video",
-        src: "videos/filmpje-naar-tth_1.mp4",
+        src: "videos/filmpje-naar-tth.mp4",
         end: "true"
     }
 ];
