@@ -4,7 +4,8 @@ const routeSession = JSON.parse(
 
 const locatie = routeSession.lokaal;
 
-const isHart = locatie?.toLowerCase().includes("hart");
+const isHart = locatie?.toLowerCase().includes("hart") ?? false;
+const isTTH = locatie?.toLowerCase().includes("tth") ?? false;
 
 // Elementen uit de HTML
 const routeMain = document.querySelector(".route-main");
@@ -35,6 +36,10 @@ function getBuildingAndFloor() {
         floor = floorToken ? parseInt(floorToken, 10) : null;
     } else {
         floor = roomCode ? Number(roomCode.slice(0, 2)) : null;
+    }
+
+    if (isTTH){
+        floor--
     }
 
     return { building, floor, roomCode };
@@ -170,20 +175,19 @@ const routeSteps = [
             }
         ]
     },
-    {
+    ...(isTTH ? [{
+        title: "Naar Theo-Thijssenhuis",
+        description: `Je bent op verdieping 4 aangekomen! Voor jouw bestemming moet je oversteken vanaf het Kohnstammhuis naar het Theo-Thijssenhuis. Volg het filmpje richting de noordzijde van het gebouw en steek over.`,
+        mediaType: "video",
+        src: "videos/filmpje-naar-tth.mp4",
+        end: "true"
+    }] : [{
         title: `Je bent op verdieping ${floor} aangekomen!`,
         description: destinationDescription,
         mediaType: "image",
         src: `images/verdieping/${floor}.jpg`,
         end: "true"
-    },
-    {
-        title: "Naar Theo-Thijssenhuis",
-        description: `Je bent op verdieping ${floor} aangekomen! Voor jouw bestemming moet je oversteken vanaf het Kohnstammhuis naar het Theo-Thijssenhuis. Volg het filmpje richting de noordzijde van het gebouw en steek over`,
-        mediaType: "video",
-        src: "videos/filmpje-naar-tth.mp4",
-        end: "true"
-    }
+    }])
 ];
 
 
