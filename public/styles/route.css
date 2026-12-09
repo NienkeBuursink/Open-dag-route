@@ -5,12 +5,14 @@ body{
     height: 100dvh;
 }
 .route-main {
-    grid-template-rows: minmax(0, 4fr) minmax(0, 1fr); /* 80% / 20% */
+    display: grid;
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr) auto;
     align-items: stretch;
     gap: .5rem;
     padding: 0;
     overflow: hidden;
-    box-sizing: border-box;
 }
 
 #panorama {
@@ -33,14 +35,6 @@ body{
     }
 }
 
-.route-main--end {
-    grid-template-rows: minmax(0, 1fr);
-}
-
-.route-main--end .card {
-    grid-row: 1;
-}
-
 footer {
     position: relative;
     padding: 0;
@@ -53,4 +47,19 @@ footer {
     }
 }
 
+@media (max-width: 28rem) {
+    footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    footer #route-next {
+        width: 100%;
+        white-space: nowrap;
+    }
+
+    footer #route-back {
+        align-self: flex-start;
+    }
+}
 

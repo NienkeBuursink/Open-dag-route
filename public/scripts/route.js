@@ -44,17 +44,11 @@ const { building, floor, roomCode } = getBuildingAndFloor();
 
 function renderRouteStep() {
     const step = routeSteps[currentStepIndex];
-    const isEndScreen = step.mediaType === "end";
+    const isEndScreen = step.end === "true";
 
-    stepCount.textContent = isEndScreen
-        ? "Route voltooid"
-        : `Stap ${currentStepIndex + 1} van ${routeSteps.length - 1}`;
-
+    stepCount.textContent = `Stap ${currentStepIndex + 1}`
     title.textContent = step.title;
     description.textContent = step.description;
-
-    routeMain.classList.toggle("route-main--end", isEndScreen);
-    media.hidden = isEndScreen;
 
     if (viewer) {
         viewer.destroy();
@@ -76,7 +70,8 @@ function renderRouteStep() {
             maxPitch: 0,
             showControls: true,
             showFullscreenCtrl: true,
-            mouseZoom: false
+            mouseZoom: false,
+            hotSpots: step.hotSpots ?? []
         });
     } else if (step.mediaType === "image") {
         const image = document.createElement("img");
@@ -85,21 +80,25 @@ function renderRouteStep() {
         media.appendChild(image);
     } else if (step.mediaType === "video") {
         const video = document.createElement("video");
-        video.src = step.src;
         video.controls = true;
-        video.playsInline = true;
+        
+        const source = document.createElement("source");
+        source.src = step.src;
+        source.type = "video/mp4";
+
+        video.appendChild(source);
         media.appendChild(video);
+        video.load();
     }
 
     backButton.textContent = isEndScreen ? "← Vorige stap" : "← Terug";
-    nextButton.textContent = isEndScreen
-        ? "Andere sessie zoeken →"
-        : "Volgende stap →";
+    nextButton.textContent = isEndScreen ? "Naar een andere sessie →" : "Volgende →"
+
 }
 
 function goNext() {
     if (currentStepIndex === routeSteps.length - 1) {
-        window.location.href = "index.html"; // vervang door het juiste pad
+        window.location.href = "index.html";
         return;
     }
 
@@ -132,7 +131,21 @@ const firstStep = {
     title: title.textContent.trim(),
     description: description.textContent.trim(),
     mediaType: "panorama",
-    src: "images/route/panorama-begane-grond.png"
+    src: "images/route/panorama-begane-grond.png",
+    hotSpots: [
+        {
+            pitch: 10,
+            yaw: -19,
+            type: "info",
+            text: "Liften en trappen Noordzijde"
+        },
+        {
+            pitch: 10,
+            yaw: 160,
+            type: "info",
+            text: "Liften en trappen Zuidzijde"
+        }
+    ]
 };
 
 const routeSteps = [
@@ -140,19 +153,36 @@ const routeSteps = [
     {
         title: "Naar de goede verdieping",
         description: `Neem de trap of lift naar de ${floor}e verdieping.`,
-        mediaType: "image",
-        src: "images/route/trap.JPG"
+        mediaType: "panorama",
+        src: "images/route/panorama-liften.png",
+        hotSpots: [
+            {
+                pitch: 0,
+                yaw: -60,
+                type: "info",
+                text: "Neem de lift"
+            },
+            {
+                pitch: 0,
+                yaw: 80,
+                type: "info",
+                text: "Ga met de trap"
+            }
+        ]
     },
     {
         title: `Je bent op verdieping ${floor} aangekomen!`,
         description: destinationDescription,
         mediaType: "image",
-        src: "images/route/toiletten.JPG"
+        src: `images/verdieping/${floor}.jpg`,
+        end: "true"
     },
     {
-        title: "Je bent aangekomen!",
-        description: "Je hebt je bestemming bereikt. Wil je terugkijken of een andere sessie zoeken?",
-        mediaType: "end"
+        title: "Naar Theo-Thijssenhuis",
+        description: `Je bent op verdieping ${floor} aangekomen! Voor jouw bestemming moet je oversteken vanaf het Kohnstammhuis naar het Theo-Thijssenhuis. Volg het filmpje richting de noordzijde van het gebouw en steek over`,
+        mediaType: "video",
+        src: "videos/filmpje-naar-tth_1.mp4",
+        end: "true"
     }
 ];
 
