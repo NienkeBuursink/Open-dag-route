@@ -136,13 +136,6 @@ function chooseOption(option) {
         stepId: currentStepId,
     });
 
-    if (currentStepId === "lerarenopleiding") {
-        selectedEducation = {
-            id: option.id,
-            tekst: option.tekst
-        };
-    }
-
     if (option.sessie) {
         selectedSession = option.sessie;
         renderLastStep();
@@ -151,6 +144,18 @@ function chooseOption(option) {
 
     const nextStepId =
         option.volgendeStap || step.naKeuze || option.id;
+
+    const nextStep = flow[nextStepId];
+
+    if (
+        currentStepId === "lerarenopleiding" ||
+        nextStep?.bron === "sessies"
+    ) {
+        selectedEducation = {
+            id: option.id,
+            tekst: option.tekst
+        };
+    }
 
     renderStep(nextStepId);
 }

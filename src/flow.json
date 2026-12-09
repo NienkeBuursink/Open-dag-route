@@ -142,5 +142,9 @@
     "sessies": {
         "titel": "Wat wil je doen bij [opleiding]?",
         "bron": "sessies"
+    },
+    "associate-degree": {
+        "titel": "Wat wil je doen bij Ad Educatief Professional Beroepsonderwijs (associate degree)?",
+        "bron": "sessies"
     }
 }
