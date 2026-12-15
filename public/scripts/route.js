@@ -38,7 +38,7 @@ function getBuildingAndFloor() {
         floor = roomCode ? Number(roomCode.slice(0, 2)) : null;
     }
 
-    if (isTTH){
+    if (isTTH) {
         floor--
     }
 
@@ -67,17 +67,32 @@ function renderRouteStep() {
         panoramaElement.id = "panorama";
         media.appendChild(panoramaElement);
 
-        viewer = pannellum.viewer("panorama", {
-            type: "equirectangular",
-            panorama: step.src,
+        const commonConfig = {
             autoLoad: true,
             minPitch: 0,
             maxPitch: 0,
             showControls: true,
             showFullscreenCtrl: true,
-            mouseZoom: false,
-            hotSpots: step.hotSpots ?? []
-        });
+            mouseZoom: false
+        };
+
+        if (step.scenes) {
+            viewer = pannellum.viewer("panorama", {
+                ...commonConfig,
+                default: {
+                    firstScene: step.firstScene,
+                    sceneFadeDuration: 500
+                },
+                scenes: step.scenes
+            });
+        } else {
+            viewer = pannellum.viewer("panorama", {
+                ...commonConfig,
+                type: "equirectangular",
+                panorama: step.src,
+                hotSpots: step.hotSpots ?? []
+            });
+        }
     } else if (step.mediaType === "image") {
         const image = document.createElement("img");
         image.src = step.src;
@@ -136,21 +151,66 @@ const firstStep = {
     title: title.textContent.trim(),
     description: description.textContent.trim(),
     mediaType: "panorama",
-    src: "images/route/panorama-begane-grond.png",
-    hotSpots: [
-        {
-            pitch: 10,
-            yaw: -19,
-            type: "info",
-            text: "Liften en trappen Noordzijde"
+    firstScene: "beganeGrond",
+    scenes: {
+        beganeGrond: {
+            title: "Begane grond",
+            type: "equirectangular",
+            panorama: "images/route/panorama-begane-grond.png",
+            compass: "true",
+            northOffset: "247.5",
+            hotSpots: [
+                {
+                    pitch: 10,
+                    yaw: -19,
+                    type: "scene",
+                    text: "Naar de noordzijde",
+                    sceneId: "noord"
+                },
+                {
+                    pitch: 10,
+                    yaw: 160,
+                    type: "scene",
+                    text: "Naar de zuidzijde",
+                    sceneId: "zuid"
+                }
+            ]
         },
-        {
-            pitch: 10,
-            yaw: 160,
-            type: "info",
-            text: "Liften en trappen Zuidzijde"
+
+        noord: {
+            title: "Noordzijde",
+            type: "equirectangular",
+            panorama: "images/route/panorama-liften-noord.png",
+            compass: "true",
+            northOffset: "247.5",
+            hotSpots: [
+                {
+                    pitch: 15,
+                    yaw: 204,
+                    type: "scene",
+                    text: "Naar het midden van de verdieping",
+                    sceneId: "beganeGrond"
+                }
+            ]
+        },
+
+        zuid: {
+            title: "Zuidzijde",
+            type: "equirectangular",
+            panorama: "images/route/panorama-liften-zuid.png",
+            compass: "true",
+            northOffset: "247.5",
+            hotSpots: [
+                {
+                    pitch: 15,
+                    yaw: 196,
+                    type: "scene",
+                    text: "Naar het midden van de verdieping",
+                    sceneId: "beganeGrond"
+                }
+            ]
         }
-    ]
+    }
 };
 
 const routeSteps = [
@@ -159,7 +219,7 @@ const routeSteps = [
         title: "Naar de goede verdieping",
         description: `Neem de trap of lift naar de ${floor}e verdieping.`,
         mediaType: "panorama",
-        src: "images/route/panorama-liften.png",
+        src: "images/route/panorama-liften-noord.png",
         hotSpots: [
             {
                 pitch: 0,
