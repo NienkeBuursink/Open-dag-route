@@ -1,0 +1,8 @@
+{
+    "editor.minimap.renderCharacters": false,
+    "editor.minimap.scale": 1,
+    "editor.minimap.sectionHeaderFontSize": 8,
+    "editor.minimap.size": "fill",
+    "editor.minimap.showMarkSectionHeaders": true,
+    "editor.minimap.showRegionSectionHeaders": true
+}

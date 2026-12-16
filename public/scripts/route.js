@@ -1,3 +1,5 @@
+//MARK: Setup
+
 const routeSession = JSON.parse(
     sessionStorage.getItem("routeSession") || "null"
 );
@@ -6,6 +8,8 @@ const locatie = routeSession.lokaal;
 
 const isHart = locatie?.toLowerCase().includes("hart") ?? false;
 const isTTH = locatie?.toLowerCase().includes("tth") ?? false;
+
+let currentPanoramaScene = null;
 
 // Elementen uit de HTML
 const routeMain = document.querySelector(".route-main");
@@ -16,7 +20,10 @@ const description = document.querySelector("#step-description");
 const backButton = document.querySelector("#route-back");
 const nextButton = document.querySelector("#route-next");
 
-// MARK: Functions
+
+
+//MARK: Functions
+
 function getBuildingAndFloor() {
     if (!locatie) {
         return { building: null, floor: null, roomCode: null };
@@ -62,6 +69,13 @@ function renderRouteStep() {
 
     media.replaceChildren();
 
+    backButton.textContent = isEndScreen ? "← Vorige stap" : "← Terug";
+    nextButton.textContent = isEndScreen
+        ? "Naar een andere sessie →"
+        : "Volgende →";
+
+    nextButton.hidden = false;
+
     if (step.mediaType === "panorama") {
         const panoramaElement = document.createElement("div");
         panoramaElement.id = "panorama";
@@ -73,18 +87,50 @@ function renderRouteStep() {
             maxPitch: 0,
             showControls: true,
             showFullscreenCtrl: true,
-            mouseZoom: false
+            mouseZoom: false,
+            hfov: 150,
         };
 
         if (step.scenes) {
+            // Bij terugkomen vanaf de laatste stap: open de laatst gekozen zijde.
+            const sceneToLoad =
+                currentStepIndex === 1 &&
+                    currentPanoramaScene &&
+                    currentPanoramaScene !== step.firstScene
+                    ? currentPanoramaScene
+                    : step.firstScene;
+
             viewer = pannellum.viewer("panorama", {
                 ...commonConfig,
                 default: {
-                    firstScene: step.firstScene,
+                    firstScene: sceneToLoad,
                     sceneFadeDuration: 500
                 },
                 scenes: step.scenes
             });
+
+            const updateSceneUI = (sceneId) => {
+                currentPanoramaScene = sceneId;
+                currentStepIndex = sceneId === step.firstScene ? 0 : 1;
+
+                stepCount.textContent = `Stap ${currentStepIndex + 1}`;
+
+                title.textContent =
+                    step.sceneTitles?.[sceneId] ?? step.title;
+
+                description.textContent =
+                    step.sceneDescriptions?.[sceneId] ?? step.description;
+
+                const isGroundScene = sceneId === step.firstScene;
+                nextButton.hidden = isGroundScene;
+
+                backButton.textContent = isGroundScene
+                    ? "← Terug"
+                    : "← Terug naar het midden";
+            };
+
+            updateSceneUI(sceneToLoad);
+            viewer.on("scenechange", updateSceneUI);
         } else {
             viewer = pannellum.viewer("panorama", {
                 ...commonConfig,
@@ -110,10 +156,6 @@ function renderRouteStep() {
         media.appendChild(video);
         video.load();
     }
-
-    backButton.textContent = isEndScreen ? "← Vorige stap" : "← Terug";
-    nextButton.textContent = isEndScreen ? "Naar een andere sessie →" : "Volgende →"
-
 }
 
 function goNext() {
@@ -127,16 +169,33 @@ function goNext() {
 }
 
 function goBack() {
+    const firstScene = routeSteps[0].firstScene;
+
+    // Op noord/zuid: terug naar de begane grondscene.
+    if (
+        viewer &&
+        currentStepIndex === 1 &&
+        currentPanoramaScene !== firstScene
+    ) {
+        viewer.loadScene(firstScene);
+        return;
+    }
+
+    // Op de begane grond: terug naar de sessiekeuze.
     if (currentStepIndex === 0) {
         window.location.href = "index.html";
         return;
     }
 
+    // vanaf andere stappen
     currentStepIndex--;
     renderRouteStep();
 }
 
-// MARK: Steps
+
+
+//MARK: Route steps
+
 let destinationDescription;
 
 if (isHart) {
@@ -154,11 +213,11 @@ const firstStep = {
     firstScene: "beganeGrond",
     scenes: {
         beganeGrond: {
-            title: "Begane grond",
             type: "equirectangular",
             panorama: "images/route/panorama-begane-grond.png",
             compass: "true",
-            northOffset: "247.5",
+            northOffset: "-5",
+            yaw: 80,
             hotSpots: [
                 {
                     pitch: 10,
@@ -178,11 +237,10 @@ const firstStep = {
         },
 
         noord: {
-            title: "Noordzijde",
             type: "equirectangular",
             panorama: "images/route/panorama-liften-noord.png",
             compass: "true",
-            northOffset: "247.5",
+            northOffset: "-25",
             hotSpots: [
                 {
                     pitch: 15,
@@ -195,11 +253,10 @@ const firstStep = {
         },
 
         zuid: {
-            title: "Zuidzijde",
             type: "equirectangular",
             panorama: "images/route/panorama-liften-zuid.png",
             compass: "true",
-            northOffset: "247.5",
+            northOffset: "155",
             hotSpots: [
                 {
                     pitch: 15,
@@ -210,31 +267,22 @@ const firstStep = {
                 }
             ]
         }
+    },
+    sceneTitles: {
+        beganeGrond: "Vind de weg naar de trappen en liften",
+        noord: `Naar de ${floor}e verdieping`,
+        zuid: `Naar de ${floor}e verdieping`
+    },
+    sceneDescriptions: {
+        beganeGrond: "Aan zowel de noord- als de zuidzijde van het Kohnstammhuis vind je trappen en liften. Klik op de pijl bij de zijde die je wilt bekijken.",
+        noord: `Je bent bij de noordzijde van het Kohnstammhuis. Neem hier de trap of lift naar de ${floor}e verdieping.`,
+        zuid: `Je bent bij de zuidzijde van het Kohnstammhuis. Neem hier de trap of lift naar de ${floor}e verdieping.`
     }
 };
 
 const routeSteps = [
-    firstStep,
-    {
-        title: "Naar de goede verdieping",
-        description: `Neem de trap of lift naar de ${floor}e verdieping.`,
-        mediaType: "panorama",
-        src: "images/route/panorama-liften-noord.png",
-        hotSpots: [
-            {
-                pitch: 0,
-                yaw: -60,
-                type: "info",
-                text: "Neem de lift"
-            },
-            {
-                pitch: 0,
-                yaw: 80,
-                type: "info",
-                text: "Ga met de trap"
-            }
-        ]
-    },
+    firstStep,       // panorama
+    { ...firstStep }, // kopie voor stap logica (noord of zuidzijde)
     ...(isTTH ? [{
         title: "Naar Theo-Thijssenhuis",
         description: `Je bent op verdieping 4 aangekomen! Voor jouw bestemming moet je oversteken vanaf het Kohnstammhuis naar het Theo-Thijssenhuis. Volg het filmpje richting de noordzijde van het gebouw en steek over.`,
@@ -261,5 +309,6 @@ backButton.addEventListener("click", goBack);
 
 window.addEventListener("pageshow", () => {
     currentStepIndex = 0;
+    currentPanoramaScene = null;
     renderRouteStep();
 });
