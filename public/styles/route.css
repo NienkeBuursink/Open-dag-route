@@ -1,9 +1,14 @@
-body{
+:root {
+    --transparent-deep-sea: #1e1649d3;
+}
+
+body {
     display: flex;
     flex-direction: column;
     gap: .5rem;
     height: 100dvh;
 }
+
 .route-main {
     display: grid;
     flex: 1 1 auto;
@@ -21,16 +26,69 @@ body{
     overflow: hidden;
 }
 
-#step-media > img,
-#step-media > video {
+.pnlm-controls {
+    border: none;
+}
+
+.pnlm-compass {
+    width: 2.5rem;
+    height: 2.5rem;
+    background-image: url(../images/icons/kompas.svg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.pnlm-hotspot.pnlm-scene {
+    background-image: url(../images/icons/pijl-roze.svg);
+    width: 1.5rem;
+    height: 1.5rem;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+div.pnlm-tooltip span {
+    display: grid;
+    background-color: var(--transparent-deep-sea);
+    color: var(--white);
+    visibility: visible !important;
+    border-radius: 0;
+    font: var(--paragraph);
+    white-space: nowrap;
+
+    &::after {
+        content: "";
+        position: absolute;
+        background-color: var(--transparent-deep-sea);
+        width: 1rem;
+        height: .7rem;
+        bottom: -.7rem;
+        place-self: center;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+}
+
+div.pnlm-tooltip:hover span:after {
+    width: 1rem;
+    height: .7rem;
+    border: none;
+    bottom: -.7rem;
+    left: auto;
+    margin: 0;
+}
+
+#step-media>img,
+#step-media>video {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.card{
+.card {
     padding: .5rem;
-    & #step-title{
+
+    & #step-title {
         font: var(--header-3);
     }
 }
@@ -41,7 +99,8 @@ footer {
     background: transparent;
     display: flex;
     justify-content: space-between;
-    & .next-button{
+
+    & .next-button {
         width: auto;
         padding-inline: 1rem;
     }
@@ -62,4 +121,3 @@ footer {
         align-self: flex-start;
     }
 }
-
