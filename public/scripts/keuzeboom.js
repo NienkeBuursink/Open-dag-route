@@ -4,13 +4,7 @@ const startButton = document.querySelector(".next-button");
 
 const welcomeContent = screen.innerHTML;
 const history = [];
-
-let flow = {};
-let currentStepId;
-
-let sessions = {};
-let selectedEducation;
-let selectedSession;
+let selectedChoice = null;
 
 function setProgress(percent) {
     document.documentElement.style.setProperty(
@@ -52,112 +46,139 @@ function renderWelcome() {
     history.length = 0;
     setProgress(0);
     currentStepId = null;
-    selectedEducation = null;
+    selectedChoice = null;
     selectedSession = null;
 
     screen.innerHTML = welcomeContent;
     actions.replaceChildren(startButton);
 }
 
-function renderStep(stepId) {
-    const step = flow[stepId];
+// Hulpfunctie voor mooie uitlijning van de tijden in de sessies
+function showTimes(element, tijden) {
+    element.replaceChildren();
 
-    if (!step) {
+    tijden.forEach((tijd, index) => {
+        const span = document.createElement("span");
+        span.className = "time-slot";
+        span.textContent = tijd;
+
+        if (index < tijden.length - 1) {
+            span.classList.add("has-divider");
+        }
+
+        element.append(span);
+    });
+}
+
+function renderStep(stepId) {
+    const currentStep = stepId === "sessies"
+        ? { titel: "Wat wil je doen bij [opleiding]?" }
+        : sessions[stepId] || flow[stepId];
+
+    if (!currentStep) {
         renderNotReady(stepId);
         return;
     }
 
-    let title = step.titel;
-    let options = step.opties || [];
+    let title = currentStep.titel;
+    let description = currentStep.beschrijving || "";
+    let options = currentStep.opties || [];
 
-    if (step.bron === "sessies") {
-        title = title.replace("[opleiding]", selectedEducation.tekst);
+    if (stepId === "sessies") {
+        const opleiding = sessions[selectedChoice];
 
-        options = (sessions[selectedEducation.id] || []).map((session) => ({
-            tekst: session.soort,
-            beschrijving: session.tijd,
-            sessie: session
+        title = title.replace("[opleiding]", opleiding.naam);
+
+        options = opleiding.sessies.map((sessie) => ({
+            tekst: sessie.soort,
+            beschrijving: sessie.tijden,
+            sessie
         }));
     }
-
-    currentStepId = stepId;
-    updateProgress();
 
     const heading = document.createElement("h1");
     heading.className = "step-header";
     heading.tabIndex = -1;
     heading.textContent = title;
-
     screen.replaceChildren(heading);
 
-    if (step.beschrijving) {
-        const description = document.createElement("p");
-        description.textContent = step.beschrijving;
-        screen.append(description);
+    if (description != "") {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = description;
+        screen.append(paragraph);
     }
 
-    const choiceList = document.createElement("ul");
-    choiceList.className = "choice-list";
+    if (currentStep.categorie) {
+        options = Object.entries(sessions)
+            .filter(([, opleiding]) =>
+                opleiding.categorie === currentStep.categorie
+            )
+            .map(([id, opleiding]) => ({
+                id,
+                tekst: opleiding.naam,
+                beschrijving: opleiding.beschrijving, 
+                opleidingVoorVraag: opleiding.naam,
+                options: opleiding.sessies
+            }));
+    }
 
-    options.forEach((option) => {
-        const optionLi = document.createElement("li");
-        optionLi.className = "choice card";
+    if (options != []) {
+        const choiceList = document.createElement("ul");
+        choiceList.className = "choice-list";
 
-        const button = document.createElement("button");
-        button.type = "button";
+        options.forEach((option) => {
+            const choiceLi = document.createElement("li");
+            choiceLi.className = "choice card";
+            const button = document.createElement("button");
 
-        const optionTitle = document.createElement("h2");
-        optionTitle.className = "choice-title";
-        optionTitle.textContent = option.tekst;
-        button.append(optionTitle);
+            const choiceTitle = document.createElement("h2");
+            choiceTitle.classList.add("choice-title");
+            choiceTitle.textContent = option.tekst;
 
-        if (option.beschrijving) {
-            const description = document.createElement("p");
-            description.className = "choice-description";
-            description.textContent = option.beschrijving;
-            button.append(description);
-        }
+            choiceLi.append(button);
+            button.append(choiceTitle)
 
-        button.addEventListener("click", () => chooseOption(option));
+            if (option.beschrijving) {
+                const choiceDescription = document.createElement("p");
+                choiceDescription.classList.add("choice-description");
+                if (option.sessie) {
+                    showTimes(choiceDescription, option.beschrijving);
+                } else {
+                    choiceDescription.textContent = option.beschrijving;
+                }
+                button.append(choiceDescription);
+            }
 
-        optionLi.append(button);
-        choiceList.append(optionLi);
-    });
+            choiceList.append(choiceLi);
 
-    screen.append(choiceList);
+            button.addEventListener("click", () => {
+                history.push({ stepId });
+
+                if (option.sessie) {
+                    selectedSession = option.sessie;
+                    renderLastStep();
+                    return;
+                }
+
+                const nextStepId =
+                    option.volgendeStap || currentStep.volgendeStap || option.id;
+
+                if (nextStepId === "sessies") {
+                    selectedChoice = option.id;
+                    console.log(selectedChoice);
+                } else {
+                    selectedChoice = null;
+                }
+
+                renderStep(nextStepId);
+            });
+        });
+
+        screen.append(choiceList);
+    }
+
     renderBackButton();
-    heading.focus();
-}
-
-function chooseOption(option) {
-    const step = flow[currentStepId];
-
-    history.push({
-        stepId: currentStepId,
-    });
-
-    if (option.sessie) {
-        selectedSession = option.sessie;
-        renderLastStep();
-        return;
-    }
-
-    const nextStepId =
-        option.volgendeStap || step.naKeuze || option.id;
-
-    const nextStep = flow[nextStepId];
-
-    if (
-        currentStepId === "lerarenopleiding" ||
-        nextStep?.bron === "sessies"
-    ) {
-        selectedEducation = {
-            id: option.id,
-            tekst: option.tekst
-        };
-    }
-
-    renderStep(nextStepId);
+    updateProgress();
 }
 
 function renderBackButton() {
@@ -180,6 +201,7 @@ function goBack() {
     renderStep(previousStep.stepId);
 }
 
+
 function renderNotReady(stepId) {
     const heading = document.createElement("h1");
     heading.tabIndex = -1;
@@ -197,6 +219,7 @@ function renderNotReady(stepId) {
 function renderLastStep() {
     setProgress(100);
     currentStepId = "sessie-bevestiging";
+    console.log(selectedSession);
 
     const heading = document.createElement("h1");
     heading.className = "step-header";
@@ -208,13 +231,13 @@ function renderLastStep() {
 
     const education = document.createElement("h2");
     education.className = "choice-title";
-    education.textContent = selectedEducation.tekst;
+    education.textContent = sessions[selectedChoice].naam;
 
     const sessionType = document.createElement("li");
     sessionType.textContent = selectedSession.soort;
 
     const time = document.createElement("li");
-    time.textContent = selectedSession.tijd;
+    showTimes(time, selectedSession.tijden);
 
     const location = document.createElement("li");
     location.textContent = `Locatie: ${selectedSession.lokaal}`;

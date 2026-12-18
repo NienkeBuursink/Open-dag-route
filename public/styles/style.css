@@ -88,14 +88,13 @@ h3 {
     font: var(--header-3);
 }
 
-p, li {
+p,
+li {
     font: var(--paragraph);
 }
 
 ol,
 ul {
-    list-style-position: inside;
-
     ::marker {
         color: var(--sweet);
         font-family: var(--font-family);
@@ -162,10 +161,15 @@ main {
     & .card {
         background-color: var(--HvA-purple);
         border-radius: .5rem;
-        &.confirm{
+
+        &.confirm {
             padding: 1rem;
             display: grid;
             gap: .5rem;
+
+            li {
+                margin-left: 1rem;
+            }
         }
     }
 
@@ -222,6 +226,17 @@ main {
 
     .choice-description {
         text-align: start;
+    }
+
+    .time-slot {
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+
+        &.has-divider::after {
+            content: "|";
+            display: inline-block;
+            padding-inline: 0.35em;
+        }
     }
 }
 

@@ -1,283 +1,886 @@
 {
-  "associate-degree": [
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - 04A34",
-      "tijd": "16:00-20:00"
-    }
-  ],
-  "kopopleiding-tweedegraadsleraar": [
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
-      "tijd": "16:00-20:00"
-    }
-  ],
-  "leraar-aardrijkskunde": [
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Presentatie",
-      "lokaal": "Kohnstammhuis (KSH) - 06A35",
-      "tijd": "16:30-17:00 | 17:30-18:00 | 18:15-18:45"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
-      "tijd": "16:00-20:00"
-    }
-  ],
-  "leraar-biologie": [
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Presentatie",
-      "lokaal": "Theo Thijssenhuis (TTH) - 05B12",
-      "tijd": "17:30-18:00 | 18:30-19:00"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Theo Thijssenhuis (TTH) - 05B12",
-      "tijd": "17:00-17:30 | 19:00-20:00"
-    }
-  ],
-  "leraar-duits": [
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Presentatie",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "17:30-18:30"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
-      "tijd": "16:00-20:00"
-    }
-  ],
-  "leraar-economie": [
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - KSH 06A16",
-      "tijd": "16:00-20:00"
-    },
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Presentatie",
-      "lokaal": "Kohnstammhuis (KSH) - 06A35",
-      "tijd": "19:30-20:00"
-    }
-  ],
-  "leraar-engels": [
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Presentatie",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "17:30-18:30"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
-      "tijd": "16:00-20:00"
-    }
-  ],
-  "leraar-frans": [
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Presentatie",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "17:30-18:30"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
-      "tijd": "16:00-20:00"
-    }
-  ],
-  "leraar-geschiedenis": [
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - 06A04",
-      "tijd": "16:30-20:00"
-    },
-    {
-      "soort": "Presentatie",
-      "lokaal": "Kohnstammhuis (KSH) - 06A05",
-      "tijd": "16:30-17:00 | 17:00-17:30 | 17:30-18:00 | 18:00-18:30 | 18:30-19:00 | 19:00-19:30 | 19:30-20:00"
-    }
-  ],
-  "leraar-gezondheidszorg-en-welzijn": [
-    {
-      "soort": "Proefles - Oriëntatie op Onderwijs en Opvoeding",
-      "lokaal": "Kohnstammhuis (KSH) - 04A02",
-      "tijd": "18:00-19:00"
-    },
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - 04A34",
-      "tijd": "16:00-20:00"
-    }
-  ],
-  "leraar-horeca-en-voeding": [
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - 04A34",
-      "tijd": "16:00-20:00"
-    }
-  ],
-  "leraar-maatschappijleer": [
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - 06A02",
-      "tijd": "17:00-20:00"
-    }
-  ],
-  "leraar-natuurkunde": [
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Presentatie",
-      "lokaal": "Kohnstammhuis (KSH) - 04A38",
-      "tijd": "18:00-18:30"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Theo Thijssenhuis (TTH) - 05B22",
-      "tijd": "16:00-20:00"
-    }
-  ],
-  "leraar-nederlands": [
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Presentatie",
-      "lokaal": "Kohnstammhuis (KSH) - 06A03",
-      "tijd": "16:30-17:00 | 17:30-18:00"
-    },
-    {
-      "soort": "Proefles",
-      "lokaal": "Kohnstammhuis (KSH) - 06A03",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
-      "tijd": "16:00-20:00"
-    }
-  ],
-  "leraar-pedagogiek": [
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - 05A36",
-      "tijd": "17:30-18:00"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - 05A36",
-      "tijd": "18:30-19:00"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - 05A36",
-      "tijd": "19:30-20:00"
-    },
-    {
-      "soort": "Presentatie",
-      "lokaal": "Kohnstammhuis (KSH) - 05A36",
-      "tijd": "17:00-17:30 | 18:00-18:30 | 19:00-19:30"
-    }
-  ],
-  "leraar-scheikunde": [
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Presentatie",
-      "lokaal": "Kohnstammhuis (KSH) - 04A38",
-      "tijd": "18:00-18:30"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Theo Thijssenhuis (TTH) - 05B22",
-      "tijd": "16:00-20:00"
-    }
-  ],
-  "leraar-technisch-beroepsonderwijs": [
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - 04A34",
-      "tijd": "16:00-20:00"
-    }
-  ],
-  "leraar-wiskunde": [
-    {
-      "soort": "Proefles - orde houden",
-      "lokaal": "Kohnstammhuis (KSH) - 04A04",
-      "tijd": "19:00-19:30"
-    },
-    {
-      "soort": "Kennismaken",
-      "lokaal": "Kohnstammhuis (KSH) - 04A34",
-      "tijd": "16:00-20:00"
-    },
-    {
-      "soort": "Presentatie",
-      "lokaal": "Kohnstammhuis (KSH) - 04A38",
-      "tijd": "17:00-18:00"
-    }
-  ]
+  "associate-degree": {
+    "naam": "Ad Educatief Professional Beroepsonderwijs",
+    "categorie": "associate-degree",
+    "sessies": [
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - 04A34",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "kopopleiding-tweedegraadsleraar": {
+    "naam": "Kopopleiding Tweedegraadsleraar",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-aardrijkskunde": {
+    "naam": "Leraar Aardrijkskunde",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 06A03",
+        "tijden": [
+          "10:30-11:00",
+          "11:30-12:00",
+          "12:30-13:00"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-biologie": {
+    "naam": "Leraar Biologie",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Theo Thijssenhuis (TTH) - 05B12",
+        "tijden": [
+          "11:00-11:30",
+          "12:30-13:00"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Theo Thijssenhuis (TTH) - 05B12",
+        "tijden": [
+          "10:30-11:00",
+          "11:30-12:30",
+          "13:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-duits": {
+    "naam": "Leraar Duits",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 06A35",
+        "tijden": [
+          "11:45-12:15",
+          "12:15-12:45"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-economie": {
+    "naam": "Leraar Economie",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 06A03",
+        "tijden": [
+          "12:00-12:30"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - ???",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-engels": {
+    "naam": "Leraar Engels",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 06A35",
+        "tijden": [
+          "11:45-12:15",
+          "12:15-12:45"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-frans": {
+    "naam": "Leraar Frans",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 06A35",
+        "tijden": [
+          "11:45-12:15",
+          "12:15-12:45"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-geschiedenis": {
+    "naam": "Leraar Geschiedenis",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 06A05",
+        "tijden": [
+          "10:00-10:30",
+          "10:30-11:00",
+          "11:00-11:30",
+          "11:30-12:00",
+          "12:00-12:30",
+          "12:30-13:00",
+          "13:00-13:30",
+          "13:30-14:00"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - 06A04",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-gezondheidszorg-en-welzijn": {
+    "naam": "Leraar Gezondheidszorg en Welzijn",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - 04A34",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-horeca-en-voeding": {
+    "naam": "Leraar Horeca en Voeding",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - 04A34",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-maatschappijleer": {
+    "naam": "Leraar Maatschappijleer",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - 06A02",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-natuurkunde": {
+    "naam": "Leraar Natuurkunde",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 04A38",
+        "tijden": [
+          "11:30-12:00",
+          "13:00-13:30"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Theo Thijssenhuis (TTH) - 05B22",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-nederlands": {
+    "naam": "Leraar Nederlands",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles",
+        "lokaal": "Kohnstammhuis (KSH) - 06A34",
+        "tijden": [
+          "12:00-12:30"
+        ]
+      },
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 06A34",
+        "tijden": [
+          "10:00-10:30",
+          "11:00-11:30",
+          "13:00-13:30"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-pedagogiek": {
+    "naam": "Leraar Pedagogiek",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 05A09",
+        "tijden": [
+          "10:00-10:30",
+          "11:00-11:30",
+          "12:00-12:30",
+          "13:00-13:30"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - 05A09",
+        "tijden": [
+          "10:30-11:00",
+          "11:30-12:00",
+          "12:30-13:00",
+          "13:30-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-scheikunde": {
+    "naam": "Leraar Scheikunde",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 04A38",
+        "tijden": [
+          "11:30-12:00",
+          "13:00-13:30"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Theo Thijssenhuis (TTH) - 05B22",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-technisch-beroepsonderwijs": {
+    "naam": "Leraar Technisch Beroepsonderwijs",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - 04A34",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-wiskunde-vt": {
+    "naam": "Leraar Wiskunde voltijd",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 04A02",
+        "tijden": [
+          "10:30-11:00",
+          "12:30-13:00"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - 04A34",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "leraar-wiskunde-dt": {
+    "naam": "Leraar Wiskunde deeltijd",
+    "categorie": "lerarenopleiding",
+    "sessies": [
+      {
+        "soort": "Proefles - orde houden",
+        "lokaal": "Kohnstammhuis (KSH) - 00A11",
+        "tijden": [
+          "11:00-11:30"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 04A02",
+        "tijden": [
+          "11:30-12:00",
+          "12:00-12:30"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - 04A34",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "master-leraar-algemene-economie": {
+    "naam": "Master Leraar Algemene Economie",
+    "categorie": "masters",
+    "sessies": [
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 07A12",
+        "tijden": [
+          "10:30-11:15",
+          "12:30-13:15"
+        ]
+      }
+    ]
+  },
+  "master-leraar-engels": {
+    "naam": "Master Leraar Engels",
+    "categorie": "masters",
+    "sessies": [
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 07A12",
+        "tijden": [
+          "10:30-11:15",
+          "12:30-13:15"
+        ]
+      }
+    ]
+  },
+  "master-leraar-frans": {
+    "naam": "Master Leraar Frans",
+    "categorie": "masters",
+    "sessies": [
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 07A12",
+        "tijden": [
+          "10:30-11:15",
+          "12:30-13:15"
+        ]
+      }
+    ]
+  },
+  "master-leraar-geschiedenis": {
+    "naam": "Master Leraar Geschiedenis",
+    "categorie": "masters",
+    "sessies": [
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 07A12",
+        "tijden": [
+          "10:30-11:15",
+          "12:30-13:15"
+        ]
+      }
+    ]
+  },
+  "master-leraar-informatica": {
+    "naam": "Master Leraar Informatica",
+    "categorie": "masters",
+    "sessies": [
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 07A12",
+        "tijden": [
+          "10:30-11:15",
+          "12:30-13:15"
+        ]
+      }
+    ]
+  },
+  "master-leraar-nederlands": {
+    "naam": "Master Leraar Nederlands",
+    "categorie": "masters",
+    "sessies": [
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 07A12",
+        "tijden": [
+          "10:30-11:15",
+          "12:30-13:15"
+        ]
+      }
+    ]
+  },
+  "master-leraar-wiskunde": {
+    "naam": "Master Leraar Wiskunde",
+    "categorie": "masters",
+    "sessies": [
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 07A12",
+        "tijden": [
+          "10:30-11:15",
+          "12:30-13:15"
+        ]
+      }
+    ]
+  },
+  "master-pedagogiek-en-onderwijskunde": {
+    "naam": "Master Pedagogiek en Onderwijskunde",
+    "beschrijving": "Leerroutes Pedagogiek, Professioneel Meesterschap",
+    "categorie": "masters",
+    "sessies": [
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 07A28",
+        "tijden": [
+          "10:30-11:15",
+          "12:30-13:15"
+        ]
+      }
+    ]
+  },
+  "pabo-alo": {
+    "naam": "Pabo-ALO",
+    "categorie": "pabo",
+    "sessies": [
+      {
+        "soort": "Proefles",
+        "lokaal": "Kohnstammhuis (KSH) - 03A30",
+        "tijden": [
+          "11:00-11:30",
+          "12:00-12:30",
+          "13:00-13:30"
+        ]
+      },
+      {
+        "soort": "Proefles",
+        "lokaal": "Kohnstammhuis (KSH) - 03A34",
+        "tijden": [
+          "11:15-11:45",
+          "12:15-12:45",
+          "13:15-13:45"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 03A02",
+        "tijden": [
+          "10:15-10:45",
+          "11:15-11:45",
+          "12:15-12:45"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - Hart van de 3e verdieping",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "pabo-hva-vt": {
+    "naam": "Pabo HvA voltijd",
+    "categorie": "pabo",
+    "sessies": [
+      {
+        "soort": "Proefles",
+        "lokaal": "Kohnstammhuis (KSH) - 03A30",
+        "tijden": [
+          "11:00-11:30",
+          "12:00-12:30",
+          "13:00-13:30"
+        ]
+      },
+      {
+        "soort": "Proefles",
+        "lokaal": "Kohnstammhuis (KSH) - 03A34",
+        "tijden": [
+          "11:15-11:45",
+          "12:15-12:45",
+          "13:15-13:45"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 01A07",
+        "tijden": [
+          "10:15-10:45",
+          "11:15-11:45",
+          "12:15-12:45"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - Hart van de 3e verdieping",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "pabo-hva-dt": {
+    "naam": "Pabo HvA deeltijd",
+    "categorie": "pabo",
+    "sessies": [
+      {
+        "soort": "Proefles",
+        "lokaal": "Kohnstammhuis (KSH) - 03A30",
+        "tijden": [
+          "11:00-11:30",
+          "12:00-12:30",
+          "13:00-13:30"
+        ]
+      },
+      {
+        "soort": "Proefles",
+        "lokaal": "Kohnstammhuis (KSH) - 03A34",
+        "tijden": [
+          "11:15-11:45",
+          "12:15-12:45",
+          "13:15-13:45"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 03A36",
+        "tijden": [
+          "11:15-11:45"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - Hart van de 3e verdieping",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "pedagogiek-vt": {
+    "naam": "Pedagogiek voltijd",
+    "categorie": "pedagogiek",
+    "sessies": [
+      {
+        "soort": "Proefles",
+        "lokaal": "Kohnstammhuis (KSH) - 05A02",
+        "tijden": [
+          "10:30-11:00",
+          "11:30-12:00",
+          "12:30-13:00",
+          "13:30-14:00"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 09A10",
+        "tijden": [
+          "10:00-10:30",
+          "11:00-11:30",
+          "12:00-12:30",
+          "13:00-13:30"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - Hart van de 5e verdieping",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "pedagogiek-dt": {
+    "naam": "Pedagogiek deeltijd",
+    "categorie": "pedagogiek",
+    "sessies": [
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 05A34",
+        "tijden": [
+          "12:00-12:30"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - Hart van de 5e verdieping",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "universitaire-pabo-van-amsterdam": {
+    "naam": "Universitaire Pabo van Amsterdam",
+    "categorie": "pabo",
+    "sessies": [
+      {
+        "soort": "Proefles",
+        "lokaal": "Kohnstammhuis (KSH) - 03A11",
+        "tijden": [
+          "11:30-12:00"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 03A11",
+        "tijden": [
+          "10:15-10:45",
+          "11:00-11:30",
+          "12:45-13:15"
+        ]
+      }
+    ]
+  },
+  "zij-instroom-in-beroep-zib-2e-lesbevoegdheid-scholingstraject": {
+    "naam": "Zij-instroom in Beroep (ZiB) - 2e lesbevoegdheid - Scholingstraject",
+    "categorie": "zib",
+    "sessies": [
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 06A11",
+        "tijden": [
+          "11:00-11:30",
+          "12:30-13:00"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "zij-instroom-in-beroep-zib-leraar-basisonderwijs-scholingstraject": {
+    "naam": "Zij-instroom in Beroep (ZiB) - Leraar Basisonderwijs - Scholingstraject",
+    "categorie": "zib",
+    "sessies": [
+      {
+        "soort": "Proefles",
+        "lokaal": "Kohnstammhuis (KSH) - 03A30",
+        "tijden": [
+          "11:00-11:30",
+          "12:00-12:30",
+          "13:00-13:30"
+        ]
+      },
+      {
+        "soort": "Proefles",
+        "lokaal": "Kohnstammhuis (KSH) - 03A34",
+        "tijden": [
+          "11:15-11:45",
+          "12:15-12:45",
+          "13:15-13:45"
+        ]
+      },
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 03A36",
+        "tijden": [
+          "10:15-10:45"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - Hart van de 3e verdieping",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  },
+  "zij-instroom-in-beroep-zib-zib-eerstegraadsleraar": {
+    "naam": "Zij-instroom in Beroep (ZiB) - ZiB Eerstegraadsleraar",
+    "categorie": "zib",
+    "sessies": [
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 07A12",
+        "tijden": [
+          "10:30-11:15",
+          "12:30-13:15"
+        ]
+      }
+    ]
+  },
+  "zij-instroom-in-beroep-zib-zib-tweedegraadsleraar-scholingstraject": {
+    "naam": "Zij-instroom in Beroep (ZiB) - ZiB Tweedegraadsleraar - Scholingstraject",
+    "categorie": "zib",
+    "sessies": [
+      {
+        "soort": "Presentatie",
+        "lokaal": "Kohnstammhuis (KSH) - 06A11",
+        "tijden": [
+          "11:00-11:30",
+          "12:30-13:00"
+        ]
+      },
+      {
+        "soort": "Kennismaken",
+        "lokaal": "Kohnstammhuis (KSH) - Hart van de 6e verdieping",
+        "tijden": [
+          "10:00-14:00"
+        ]
+      }
+    ]
+  }
 }
