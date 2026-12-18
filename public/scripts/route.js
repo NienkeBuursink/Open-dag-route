@@ -53,6 +53,7 @@ function getBuildingAndFloor() {
 }
 
 const { building, floor, roomCode } = getBuildingAndFloor();
+const southEntranceOnly = floor === 9;
 
 function renderRouteStep() {
     const step = routeSteps[currentStepIndex];
@@ -88,7 +89,6 @@ function renderRouteStep() {
             showControls: true,
             showFullscreenCtrl: true,
             mouseZoom: false,
-            hfov: 150,
         };
 
         if (step.scenes) {
@@ -194,13 +194,16 @@ function goBack() {
 
 
 
-//MARK: Route steps
+//MARK: Steps
 
 let destinationDescription;
 
 if (isHart) {
     destinationDescription =
         "Het Hart bevindt zich in het midden van deze verdieping.";
+} else if (southEntranceOnly){
+    destinationDescription =
+        "Volg de borden naar 09A10, dan vind je vanzelf de Kohnstammzaal."
 } else {
     destinationDescription =
         `Kijk op de borden om je heen; deze wijzen je naar lokaal ${roomCode}.`;
@@ -219,13 +222,13 @@ const firstStep = {
             northOffset: "-5",
             yaw: 80,
             hotSpots: [
-                {
+                ...(!southEntranceOnly ? [{
                     pitch: 10,
                     yaw: -19,
                     type: "scene",
                     text: "Naar de noordzijde",
-                    sceneId: "noord"
-                },
+                    sceneId: "noord",
+                }] : []),
                 {
                     pitch: 10,
                     yaw: 160,
@@ -241,6 +244,7 @@ const firstStep = {
             panorama: "images/route/panorama-liften-noord.png",
             compass: "true",
             northOffset: "-25",
+            yaw: -40,
             hotSpots: [
                 {
                     pitch: 15,
@@ -257,6 +261,7 @@ const firstStep = {
             panorama: "images/route/panorama-liften-zuid.png",
             compass: "true",
             northOffset: "155",
+            yaw: 100,
             hotSpots: [
                 {
                     pitch: 15,
@@ -269,12 +274,17 @@ const firstStep = {
         }
     },
     sceneTitles: {
-        beganeGrond: "Vind de weg naar de trappen en liften",
+        beganeGrond: southEntranceOnly 
+            ? "Naar de zuidzijde van KSH"
+            : "Vind de weg naar de trappen en liften",
         noord: `Naar de ${floor}e verdieping`,
         zuid: `Naar de ${floor}e verdieping`
     },
     sceneDescriptions: {
-        beganeGrond: "Aan zowel de noord- als de zuidzijde van het Kohnstammhuis vind je trappen en liften. Klik op de pijl bij de zijde die je wilt bekijken.",
+        beganeGrond: southEntranceOnly
+            ? "Om bij de hoofdingang van de 9e verdieping te komen, moet je via de zuidzijde van het Kohnstammhuis omhoog."
+            : "Aan zowel de noord- als de zuidzijde van het Kohnstammhuis vind je trappen en liften. Klik op de pijl bij de zijde die je wilt bekijken.",
+
         noord: `Je bent bij de noordzijde van het Kohnstammhuis. Neem hier de trap of lift naar de ${floor}e verdieping.`,
         zuid: `Je bent bij de zuidzijde van het Kohnstammhuis. Neem hier de trap of lift naar de ${floor}e verdieping.`
     }
@@ -297,9 +307,6 @@ const routeSteps = [
         end: "true"
     }])
 ];
-
-
-
 
 let currentStepIndex = 0;
 let viewer;
