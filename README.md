@@ -17,7 +17,7 @@ Klik niet op `beheer.html` in GitHub: dan zie je alleen de code.
 
 ## Stap 2: laad het bestand in de tool
 
-1. Zie je meteen een lijst met opleidingen? Dan staat er nog een oude versie in je lokale browser. Klik op **Ander bestand laden** (tenzij je met dit bestand verder wilt werken).
+1. Zie je meteen een lijst met opleidingen? Dan staat er nog een oude versie in je lokale browser. Klik op **Start opnieuw** (tenzij je met dit bestand verder wilt werken).
 2. Plak de inhoud in het grote tekstveld.
 3. Klik op **Laad geplakte JSON**.
 
