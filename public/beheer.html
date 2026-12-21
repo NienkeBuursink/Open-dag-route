@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Sessiebeheer - Open dag</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/beheer.css">
+</head>
+<body>
+  <header>
+    <h1>Sessiebeheer open dag</h1>
+    <div class="knoppen" id="acties" hidden>
+      <button type="button" id="ongedaan">Aanpassingen ongedaan maken</button>
+      <button type="button" id="nieuwImport">Opnieuw beginnen</button>
+      <button type="button" id="kopieer">Kopieer JSON</button>
+      <button type="button" id="download" class="primair">Download sessies.json</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="paneel" id="importPaneel">
+      <h2>sessies.json laden</h2>
+      <p>Plak de inhoud hieronder, of kies een bestand (slepen kan ook).</p>
+      <textarea id="importTekst" spellcheck="false" aria-label="JSON plakken" placeholder='{ "leraar-biologie": { "naam": "...", "categorie": "...", "sessies": [] } }'></textarea>
+      <div class="knoppen">
+        <button type="button" id="laadTekst" class="primair">Laad geplakte JSON</button>
+        <button type="button" id="kiesBestand">Upload bestand</button>
+      </div>
+      <input type="file" id="bestand" accept=".json,application/json" hidden>
+      <p class="waarschuwing" id="importFout" role="alert"></p>
+    </section>
+
+    <div id="editor" hidden>
+      <aside class="paneel">
+        <input type="search" id="zoek" placeholder="Zoek opleiding of lokaal" aria-label="Zoeken">
+        <select id="filter" aria-label="Filter op categorie"></select>
+        <button type="button" id="nieuweOpleiding">+ Opleiding toevoegen</button>
+        <ul id="lijst"></ul>
+      </aside>
+
+      <div>
+        <section class="paneel" id="detail"></section>
+
+        <details class="paneel">
+          <summary>Lokaal overal vervangen</summary>
+          <div>
+            <div class="rij">
+              <label>Huidig lokaal <input id="oudLokaal" list="lokalen"></label>
+              <label>Nieuw lokaal <input id="nieuwLokaal" list="lokalen"></label>
+            </div>
+            <button type="button" id="vervang">Vervang in alle opleidingen</button>
+          </div>
+        </details>
+
+        <details class="paneel" id="voorbeeldPaneel">
+          <summary>JSON bekijken</summary>
+          <pre id="voorbeeld"></pre>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <datalist id="categorieen"></datalist>
+  <datalist id="soorten"></datalist>
+  <datalist id="lokalen"></datalist>
+  <div id="melding" role="status"></div>
+
+  <script src="scripts/beheer.js"></script>
+</body>
+</html>

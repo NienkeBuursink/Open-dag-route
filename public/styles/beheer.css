@@ -1,0 +1,287 @@
+/* Stijl voor beheer.html. Link dit bestand NA style.css: het bouwt daarop voort. */
+
+/* MARK: Basics */
+[hidden] {
+    display: none !important;
+}
+
+/* style.css verbergt de scrollbalk; bij beheren op desktop is die wel handig */
+html,
+body,
+main {
+    scrollbar-width: auto;
+}
+
+html::-webkit-scrollbar {
+    display: block;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--white);
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+h2 {
+    margin-bottom: .75rem;
+}
+
+
+
+/* MARK: Knoppen */
+button {
+    font-size: .85rem;
+    border: 1px solid var(--light-HvA-purple);
+    border-radius: .5rem;
+    padding: .5rem .9rem;
+
+    &:hover:not(:disabled) {
+        border-color: var(--sweet);
+    }
+
+    &:disabled {
+        opacity: .4;
+        cursor: default;
+    }
+
+    &.primair {
+        background-color: var(--sweet);
+        border-color: var(--sweet);
+    }
+
+    &.gevaar {
+        color: var(--sweet);
+        border-color: var(--sweet);
+    }
+}
+
+:focus-visible {
+    outline: 2px solid var(--sweet);
+    outline-offset: 2px;
+}
+
+.knoppen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+
+
+/* MARK: Formulieren */
+input,
+textarea,
+select {
+    width: 100%;
+    font: 400 .9rem var(--font-family);
+    padding: .5rem .6rem;
+    border: 2px solid transparent;
+    border-radius: .4rem;
+    background-color: var(--white);
+    color: var(--black);
+
+    &.fout {
+        border-color: var(--sweet);
+        background-color: #ffe3ea;
+    }
+}
+
+label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 600;
+    margin-bottom: .75rem;
+
+    input {
+        margin-top: .25rem;
+    }
+}
+
+
+
+/* MARK: Panelen */
+main {
+    padding-inline: 0;
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.paneel {
+    background-color: var(--HvA-purple);
+    border-radius: .5rem;
+    padding: 1rem;
+}
+
+#importPaneel {
+    border: 2px dashed transparent;
+
+    &.sleep {
+        border-color: var(--sweet);
+    }
+
+    p {
+        margin-bottom: .75rem;
+    }
+
+    .knoppen {
+        margin-top: .5rem;
+    }
+}
+
+#importTekst {
+    min-height: 240px;
+    font-family: ui-monospace, monospace;
+    resize: vertical;
+}
+
+
+
+/* MARK: Editor */
+#editor {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+
+    > div {
+        display: grid;
+        gap: 1rem;
+    }
+}
+
+aside {
+    display: grid;
+    gap: .5rem;
+}
+
+#lijst {
+    list-style: none;
+    max-height: 65vh;
+    overflow-y: auto;
+
+    button {
+        width: 100%;
+        text-align: left;
+        border: 0;
+        border-bottom: 1px solid var(--marine);
+        border-radius: 0;
+
+        &:hover {
+            background-color: var(--deep-sea);
+        }
+
+        &.actief {
+            background-color: var(--marine);
+            box-shadow: inset 4px 0 var(--sweet);
+        }
+    }
+
+    small {
+        display: block;
+        font-weight: 400;
+        color: var(--light-HvA-purple);
+    }
+}
+
+.rij {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    column-gap: .75rem;
+}
+
+.sessie {
+    border: 1px solid var(--marine);
+    border-left: 4px solid var(--sweet);
+    border-radius: .5rem;
+    padding: .75rem;
+    margin-bottom: .75rem;
+}
+
+.tijden {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: .75rem;
+}
+
+.tijd {
+    display: flex;
+    gap: .25rem;
+
+    input {
+        width: 8.5rem;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.waarschuwing {
+    color: var(--sweet);
+    font-size: .85rem;
+    font-weight: 600;
+
+    &:not(:empty) {
+        margin-top: .5rem;
+    }
+}
+
+summary {
+    font: var(--header-3);
+    cursor: pointer;
+}
+
+details > div {
+    margin-top: .75rem;
+}
+
+#voorbeeld {
+    max-height: 400px;
+    overflow: auto;
+    margin-top: .75rem;
+    padding: .75rem;
+    border-radius: .4rem;
+    background-color: var(--white);
+    color: var(--black);
+    font-size: .8rem;
+}
+
+
+
+/* MARK: Melding */
+#melding {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90vw;
+    padding: .75rem 1rem;
+    border-radius: .5rem;
+    background-color: var(--white);
+    color: var(--HvA-purple);
+    font-size: .9rem;
+    font-weight: 600;
+    box-shadow: 0 4px 16px #0006;
+    z-index: 10;
+
+    &:empty {
+        display: none;
+    }
+}
+
+
+
+/* MARK: Smal scherm */
+@media (max-width: 800px) {
+    #editor {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #lijst {
+        max-height: 35vh;
+    }
+}

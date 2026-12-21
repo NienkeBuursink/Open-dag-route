@@ -789,7 +789,7 @@
       }
     ]
   },
-  "zij-instroom-in-beroep-zib-2e-lesbevoegdheid-scholingstraject": {
+  "zib-2e-lesbevoegdheid": {
     "naam": "Zij-instroom in Beroep (ZiB) - 2e lesbevoegdheid - Scholingstraject",
     "categorie": "zib",
     "sessies": [
@@ -810,7 +810,7 @@
       }
     ]
   },
-  "zij-instroom-in-beroep-zib-leraar-basisonderwijs-scholingstraject": {
+  "zib-leraar-basisonderwijs": {
     "naam": "Zij-instroom in Beroep (ZiB) - Leraar Basisonderwijs - Scholingstraject",
     "categorie": "zib",
     "sessies": [
@@ -848,7 +848,7 @@
       }
     ]
   },
-  "zij-instroom-in-beroep-zib-zib-eerstegraadsleraar": {
+  "zib-eerstegraadsleraar": {
     "naam": "Zij-instroom in Beroep (ZiB) - ZiB Eerstegraadsleraar",
     "categorie": "zib",
     "sessies": [
@@ -862,7 +862,7 @@
       }
     ]
   },
-  "zij-instroom-in-beroep-zib-zib-tweedegraadsleraar-scholingstraject": {
+  "zib-tweedegraadsleraar": {
     "naam": "Zij-instroom in Beroep (ZiB) - ZiB Tweedegraadsleraar - Scholingstraject",
     "categorie": "zib",
     "sessies": [
