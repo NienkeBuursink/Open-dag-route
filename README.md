@@ -6,7 +6,7 @@ In het kort: **kopiëren uit GitHub → aanpassen in de tool → terugplakken in
 
 ## De beheertool openen
 
-Ga naar: <strong><a href="https://nienkebuursink.github.io/Open-dag-route/public/beheer/" target="_blank" rel="noopener noreferrer">de beheertool</a></strong>
+Ga naar <strong><a href="https://nienkebuursink.github.io/Open-dag-route/public/beheer" target="_blank" rel="noopener noreferrer">de beheertool</a></strong>
 
 Klik niet op `beheer.html` in GitHub: dan zie je alleen de code.
 
@@ -30,7 +30,7 @@ Een **⚠** betekent dat er iets ontbreekt of niet klopt. Klik op de opleiding o
 ## Stap 4: zet de nieuwe versie in GitHub
 
 1. Klik in de tool op **Kopieer JSON**.
-2. Ga op GitHub terug naar `src/sessies.json`.
+2. Ga op GitHub terug naar <strong><a href="src/sessies.json" target="_blank" rel="noopener noreferrer">src/sessies.json</a></strong>.
 3. Klik op het potlood (**Edit this file**).
 4. Klik in de tekst, selecteer alles (**Ctrl+A**, op Mac **Cmd+A**) en plak (**Ctrl+V** of **Cmd+V**).
 5. Klik rechtsboven op **Commit changes...**
