@@ -12,7 +12,7 @@
   <header>
     <h1>Sessiebeheer open dag</h1>
     <div class="knoppen" id="acties" hidden>
-      <button type="button" id="ongedaan">Aanpassingen ongedaan maken</button>
+      <button type="button" id="ongedaan">Ongedaan maken</button>
       <button type="button" id="nieuwImport">Opnieuw beginnen</button>
       <button type="button" id="kopieer">Kopieer JSON</button>
       <button type="button" id="download" class="primair">Download sessies.json</button>
@@ -47,8 +47,8 @@
           <summary>Lokaal overal vervangen</summary>
           <div>
             <div class="rij">
-              <label>Huidig lokaal <input id="oudLokaal" list="lokalen"></label>
-              <label>Nieuw lokaal <input id="nieuwLokaal" list="lokalen"></label>
+              <label>Huidig lokaal <select id="oudLokaal"></select></label>
+              <label>Nieuw lokaal <select id="nieuwLokaal"></select></label>
             </div>
             <button type="button" id="vervang">Vervang in alle opleidingen</button>
           </div>
@@ -61,10 +61,6 @@
       </div>
     </div>
   </main>
-
-  <datalist id="categorieen"></datalist>
-  <datalist id="soorten"></datalist>
-  <datalist id="lokalen"></datalist>
   <div id="melding" role="status"></div>
 
   <script src="scripts/beheer.js"></script>

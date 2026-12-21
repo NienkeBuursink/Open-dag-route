@@ -3,6 +3,9 @@
   'use strict';
 
   const OPSLAG = 'sessiebeheer-concept';
+  // Deze soorten staan altijd in de keuzelijst, aangevuld met andere uit je bestand.
+  const SOORTEN = ['Kennismaken', 'Presentatie', 'Proefles', 'Proefles - orde houden'];
+  const NIEUW = '__nieuw__'; // waarde van de optie "+ Nieuw..."
   const $ = (id) => document.getElementById(id);
 
   let data = null;      // de inhoud van sessies.json
@@ -130,6 +133,7 @@
       gekozen = Object.keys(data)[0] ?? null;
       bewaar();
       $('importTekst').value = '';
+      werkLaadknopBij();
       toonEditor();
       meld(`${Object.keys(data).length} opleidingen geladen`);
     } catch (fout) {
@@ -139,6 +143,11 @@
 
   async function laadBestand(bestand) {
     if (bestand) laad(await bestand.text());
+  }
+
+  // De laadknop werkt pas als er iets in het tekstveld staat.
+  function werkLaadknopBij() {
+    $('laadTekst').disabled = !$('importTekst').value.trim();
   }
 
   function toonImport() {
@@ -201,10 +210,9 @@
     );
     $('filter').value = categorieen.includes(huidig) ? huidig : '';
 
-    const opties = (waarden) => uniek(waarden).map((w) => el('option', { value: w }));
-    $('categorieen').replaceChildren(...opties(categorieen));
-    $('soorten').replaceChildren(...opties(alleSessies().map((s) => s.soort)));
-    $('lokalen').replaceChildren(...opties(alleSessies().map((s) => s.lokaal)));
+    const lokalen = waardenVoor('lokaal');
+    vulKeuzelijst($('oudLokaal'), lokalen, $('oudLokaal').value);
+    vulKeuzelijst($('nieuwLokaal'), lokalen, $('nieuwLokaal').value, '+ Nieuw lokaal…');
 
     tekenLijst();
     $('ongedaan').disabled = !historie.length;
@@ -254,10 +262,43 @@
     }
   }
 
+  // Alle waarden die voor "soort", "lokaal" of "categorie" te kiezen zijn.
+  function waardenVoor(naam) {
+    if (naam === 'categorie') return uniek(Object.values(data).map((o) => o.categorie));
+    const gebruikt = alleSessies().map((s) => s[naam]);
+    return uniek(naam === 'soort' ? [...SOORTEN, ...gebruikt] : gebruikt);
+  }
+
+  function vulKeuzelijst(select, waarden, huidig, nieuwTekst) {
+    const alle = huidig && !waarden.includes(huidig) ? uniek([...waarden, huidig]) : waarden;
+    select.replaceChildren(
+      el('option', { value: '', textContent: 'Kies…' }),
+      ...alle.map((w) => el('option', { value: w, textContent: w })),
+    );
+    if (nieuwTekst) select.append(el('option', { value: NIEUW, textContent: nieuwTekst }));
+    select.value = huidig;
+  }
+
+  // Vraagt om een nieuwe waarde als "+ Nieuw..." gekozen is. Geeft null bij annuleren.
+  function gekozenWaarde(select) {
+    if (select.value !== NIEUW) return select.value;
+    return prompt('Vul de nieuwe waarde in:')?.trim() || null;
+  }
+
+  // Een keuzelijst die een eigenschap van een object aanpast.
+  function keuze(titel, object, naam, nieuwTekst) {
+    const select = el('select', { ariaLabel: titel });
+    vulKeuzelijst(select, waardenVoor(naam), object[naam], nieuwTekst);
+    select.onchange = () => {
+      const waarde = gekozenWaarde(select);
+      wijzig(() => { if (waarde !== null) object[naam] = waarde; });
+    };
+    return el('label', {}, titel, select);
+  }
+
   // Een tekstveld dat een eigenschap van een object aanpast.
-  function veld(titel, object, naam, lijst) {
+  function veld(titel, object, naam) {
     const invoer = el('input', { value: object[naam] ?? '' });
-    if (lijst) invoer.setAttribute('list', lijst);
     invoer.onchange = () => wijzig(() => {
       const waarde = invoer.value.trim();
       if (naam === 'beschrijving' && !waarde) delete object[naam];
@@ -279,7 +320,7 @@
       el('h2', { textContent: 'Opleiding' }),
       el('div', { className: 'rij' },
         veld('Naam', opleiding, 'naam'),
-        veld('Categorie', opleiding, 'categorie', 'categorieen'),
+        keuze('Categorie', opleiding, 'categorie', '+ Nieuwe categorie…'),
         veld('Beschrijving (optioneel)', opleiding, 'beschrijving'),
       ),
       el('div', { className: 'knoppen' },
@@ -318,11 +359,11 @@
 
     return el('div', { className: 'sessie' },
       el('div', { className: 'rij' },
-        veld('Soort', sessie, 'soort', 'soorten'),
-        veld('Lokaal', sessie, 'lokaal', 'lokalen'),
+        keuze('Soort', sessie, 'soort', '+ Nieuwe soort…'),
+        keuze('Lokaal', sessie, 'lokaal', '+ Nieuw lokaal…'),
       ),
       el('div', { className: 'tijden' }, ...tijden,
-        knop('+ tijd', () => wijzig(() => sessie.tijden.push('')))),
+        knop('+ tijd toevoegen', () => wijzig(() => sessie.tijden.push('')))),
       el('div', { className: 'knoppen' },
         knop('↑', () => verplaats(i - 1), { disabled: i === 0, title: 'Omhoog' }),
         knop('↓', () => verplaats(i + 1), { disabled: i === sessies.length - 1, title: 'Omlaag' }),
@@ -382,6 +423,8 @@
   // ---------- start ----------
 
   $('laadTekst').onclick = () => laad($('importTekst').value);
+  $('importTekst').oninput = werkLaadknopBij;
+  werkLaadknopBij();
   $('kiesBestand').onclick = () => $('bestand').click();
   $('bestand').onchange = async (e) => {
     await laadBestand(e.target.files[0]);
@@ -393,6 +436,12 @@
   $('ongedaan').onclick = ongedaan;
   $('nieuweOpleiding').onclick = nieuweOpleiding;
   $('vervang').onclick = vervangLokaal;
+  $('nieuwLokaal').onchange = () => {
+    const select = $('nieuwLokaal');
+    if (select.value === NIEUW) {
+      vulKeuzelijst(select, waardenVoor('lokaal'), gekozenWaarde(select) ?? '', '+ Nieuw lokaal…');
+    }
+  };
   $('zoek').oninput = tekenLijst;
   $('filter').onchange = tekenLijst;
 
