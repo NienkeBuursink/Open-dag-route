@@ -6,13 +6,13 @@ In het kort: **kopiëren uit GitHub → aanpassen in de tool → terugplakken in
 
 ## De beheertool openen
 
-Ga naar: **\[de beheertool\](https://nienkebuursink.github.io/Open-dag-route/public/beheer){:target="_blank"}**
+Ga naar: <strong><a href="https://nienkebuursink.github.io/Open-dag-route/public/beheer/" target="_blank" rel="noopener noreferrer">de beheertool</a></strong>
 
 Klik niet op `beheer.html` in GitHub: dan zie je alleen de code.
 
 ## Stap 1: haal de nieuwste versie op uit GitHub
 
-1. Ga in GitHub naar [`src/sessies.json`](src/sessies.json){:target="_blank"}.
+1. Ga in GitHub naar <strong><a href="src/sessies.json" target="_blank" rel="noopener noreferrer">src/sessies.json</a></strong>
 2. Klik rechtsboven het bestand op **Copy raw file** (het icoon met twee vierkantjes).
 
 ## Stap 2: laad het bestand in de tool
