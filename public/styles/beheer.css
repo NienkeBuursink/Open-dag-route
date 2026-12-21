@@ -186,6 +186,12 @@ aside {
         font-weight: 400;
         color: var(--light-HvA-purple);
     }
+
+    .aangepast {
+        display: block;
+        font-size: .75rem;
+        color: var(--sweet);
+    }
 }
 
 .rij {
@@ -270,18 +276,5 @@ details > div {
 
     &:empty {
         display: none;
-    }
-}
-
-
-
-/* MARK: Smal scherm */
-@media (max-width: 800px) {
-    #editor {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    #lijst {
-        max-height: 35vh;
     }
 }

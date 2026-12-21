@@ -4,12 +4,14 @@
 
   const OPSLAG = 'sessiebeheer-concept';
   // Deze soorten staan altijd in de keuzelijst, aangevuld met andere uit je bestand.
+  const OPSLAG_ORIGINEEL = 'sessiebeheer-origineel';
   const SOORTEN = ['Kennismaken', 'Presentatie', 'Proefles', 'Proefles - orde houden'];
   const NIEUW = '__nieuw__'; // waarde van de optie "+ Nieuw..."
   const $ = (id) => document.getElementById(id);
 
   let data = null;      // de inhoud van sessies.json
   let gekozen = null;   // sleutel van de geopende opleiding
+  let origineel = {};   // het bestand zoals het geladen is
   let historie = [];    // eerdere versies, voor "ongedaan maken"
 
   // ---------- hulpfuncties ----------
@@ -78,15 +80,28 @@
     return lijst;
   }
 
+  // Vergelijkbare tekst van een opleiding, los van de volgorde van de velden.
+  const vingerafdruk = (waarde) => JSON.stringify(waarde, (_, w) => (
+    w && typeof w === 'object' && !Array.isArray(w)
+      ? Object.fromEntries(Object.entries(w).sort(([a], [b]) => a.localeCompare(b)))
+      : w
+  ));
+
+  const isAangepast = (sleutel) => !Object.hasOwn(origineel, sleutel)
+    || vingerafdruk(origineel[sleutel]) !== vingerafdruk(data[sleutel]);
+
   // ---------- opslag en wijzigingen ----------
 
   function bewaar() {
-    try { localStorage.setItem(OPSLAG, json()); } catch { /* opslag niet beschikbaar */ }
+    try {
+      localStorage.setItem(OPSLAG, json());
+      localStorage.setItem(OPSLAG_ORIGINEEL, JSON.stringify(origineel));
+    } catch { /* opslag niet beschikbaar */ }
   }
 
   // Elke aanpassing loopt via deze functie, zodat ze terug te draaien is.
   function wijzig(actie, opnieuwTekenen = true) {
-    const vorige = { data: json(), gekozen };
+    const vorige = { data: json(), gekozen, origineel };
     actie();
     if (json() !== vorige.data) {
       historie.push(vorige);
@@ -102,6 +117,7 @@
     if (!vorige) return;
     data = JSON.parse(vorige.data);
     gekozen = vorige.gekozen;
+    origineel = vorige.origineel;
     bewaar();
     teken();
   }
@@ -128,8 +144,9 @@
   function laad(tekst) {
     try {
       const nieuw = controleer(JSON.parse(tekst.replace(/^\uFEFF/, '')));
-      if (data) historie.push({ data: json(), gekozen });
+      if (data) historie.push({ data: json(), gekozen, origineel });
       data = nieuw;
+      origineel = structuredClone(nieuw);
       gekozen = Object.keys(data)[0] ?? null;
       bewaar();
       $('importTekst').value = '';
@@ -233,12 +250,13 @@
         gekozen = Object.keys(data).find((k) => data[k] === o);
         teken();
       });
-      nieuweKnop.append('', el('small'));
+      nieuweKnop.append('', el('small'), el('span', { className: 'aangepast', textContent: '● Aangepast' }));
       item = el('li', {}, nieuweKnop);
       lijstKnoppen.set(o, item);
     }
     const button = item.firstChild;
-    const [titel, info] = button.childNodes;
+    const [titel, info, label] = button.childNodes;
+    label.hidden = !isAangepast(sleutel);
     button.className = sleutel === gekozen ? 'actief' : '';
     const naam = `${problemen(o).length ? '⚠ ' : ''}${o.naam || sleutel}`;
     const tekst = `${o.categorie} · ${o.sessies.length} sessie(s)`;
@@ -363,7 +381,7 @@
         keuze('Lokaal', sessie, 'lokaal', '+ Nieuw lokaal…'),
       ),
       el('div', { className: 'tijden' }, ...tijden,
-        knop('+ tijd toevoegen', () => wijzig(() => sessie.tijden.push('')))),
+        knop('+ tijd', () => wijzig(() => sessie.tijden.push('')))),
       el('div', { className: 'knoppen' },
         knop('↑', () => verplaats(i - 1), { disabled: i === 0, title: 'Omhoog' }),
         knop('↓', () => verplaats(i + 1), { disabled: i === sessies.length - 1, title: 'Omlaag' }),
@@ -379,7 +397,10 @@
   function werkSleutelBij() {
     const basis = maakSleutel(data[gekozen].naam);
     if (!basis) return; // lege naam: oude sleutel houden
-    const nieuw = vrijeSleutel(basis, gekozen);
+    // Krijgt een opleiding haar oude naam terug, dan ook haar oude sleutel.
+    const oud = Object.keys(origineel).find((k) => origineel[k].naam === data[gekozen].naam
+      && (k === gekozen || !Object.hasOwn(data, k)));
+    const nieuw = oud ?? vrijeSleutel(basis, gekozen);
     // Opnieuw opbouwen zodat de volgorde gelijk blijft.
     data = Object.fromEntries(Object.entries(data).map(([k, v]) => [k === gekozen ? nieuw : k, v]));
     gekozen = nieuw;
@@ -459,6 +480,7 @@
     const concept = localStorage.getItem(OPSLAG);
     if (concept) {
       data = controleer(JSON.parse(concept));
+      origineel = JSON.parse(localStorage.getItem(OPSLAG_ORIGINEEL)) ?? structuredClone(data);
       toonEditor();
       meld('Je vorige concept is hersteld');
     }
